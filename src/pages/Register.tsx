@@ -14,13 +14,18 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { saveRegistration } from '../data/registrationStorage';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { getRegistrations, saveRegistration, updateRegistration } from '../data/registrationStorage';
 import './Register.css';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const editParam = searchParams.get('edit');
+  const isEditing = editParam !== null;
+  const editIndex = editParam !== null && /^\d+$/.test(editParam) ? Number(editParam) : -1;
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -28,10 +33,34 @@ const Register: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (!isEditing) {
+      return;
+    }
+
+    const registrations = getRegistrations();
+    if (editIndex < 0 || editIndex >= registrations.length) {
+      navigate('/cadastrados', { replace: true });
+      return;
+    }
+
+    const registration = registrations[editIndex];
+    setName(registration.name);
+    setEmail(registration.email);
+    setPhone(registration.phone);
+    setPassword('');
+    setConfirmPassword('');
+  }, [isEditing, editIndex, navigate]);
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!name.trim() || !email.trim() || !password || !confirmPassword || !phone.trim()) {
+    if (!name.trim() || !email.trim() || !phone.trim()) {
+      setError('Preencha todos os campos.');
+      return;
+    }
+
+    if (!isEditing && (!password || !confirmPassword)) {
       setError('Preencha todos os campos.');
       return;
     }
@@ -41,7 +70,14 @@ const Register: React.FC = () => {
       return;
     }
 
-    saveRegistration({ name: name.trim(), email: email.trim(), phone: phone.trim() });
+    const registration = { name: name.trim(), email: email.trim(), phone: phone.trim() };
+
+    if (isEditing) {
+      updateRegistration(editIndex, registration);
+    } else {
+      saveRegistration(registration);
+    }
+
     setError('');
     navigate('/cadastrados');
   };
@@ -60,7 +96,7 @@ const Register: React.FC = () => {
           <IonCard className="register-card">
             <IonCardHeader>
               <IonCardTitle color="success" className="ion-text-center">
-                Cadastro de informações
+                {isEditing ? 'Atualizar informações' : 'Cadastro de informações'}
               </IonCardTitle>
             </IonCardHeader>
 
@@ -94,9 +130,9 @@ const Register: React.FC = () => {
                       label="Senha"
                       labelPlacement="floating"
                       type="password"
-                      placeholder="Sua senha"
+                      placeholder={isEditing ? 'Deixe em branco para manter' : 'Sua senha'}
                       value={password}
-                      required
+                      required={!isEditing}
                       onIonInput={(event) => setPassword(event.detail.value ?? '')}
                     />
                   </IonItem>
@@ -105,9 +141,9 @@ const Register: React.FC = () => {
                       label="Confirme sua senha"
                       labelPlacement="floating"
                       type="password"
-                      placeholder="Repita a senha"
+                      placeholder={isEditing ? 'Deixe em branco para manter' : 'Repita a senha'}
                       value={confirmPassword}
-                      required
+                      required={!isEditing}
                       onIonInput={(event) => setConfirmPassword(event.detail.value ?? '')}
                     />
                   </IonItem>
@@ -127,7 +163,7 @@ const Register: React.FC = () => {
                 {error && <p className="register-error">{error}</p>}
 
                 <IonButton type="submit" expand="block" color="success">
-                  Confirma
+                  {isEditing ? 'Salvar alterações' : 'Confirma'}
                 </IonButton>
               </form>
             </IonCardContent>
