@@ -1,0 +1,7 @@
+{
+  "name": "segundo-projeto-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
