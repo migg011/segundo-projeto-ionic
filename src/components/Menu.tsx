@@ -7,9 +7,8 @@ import {
   IonListHeader,
   IonMenu,
   IonMenuToggle,
-  IonNote,
 } from '@ionic/react';
-import { hourglassOutline, hourglassSharp } from 'ionicons/icons';
+import { hourglassOutline, hourglassSharp, logInOutline, logInSharp } from 'ionicons/icons';
 import { useLocation } from 'react-router-dom';
 import './Menu.css';
 
@@ -27,6 +26,12 @@ const appPages: AppPage[] = [
     iosIcon: hourglassOutline,
     mdIcon: hourglassSharp,
   },
+  {
+    title: 'Login',
+    url: '/login',
+    iosIcon: logInOutline,
+    mdIcon: logInSharp,
+  },
 ];
 
 const Menu: React.FC = () => {
@@ -36,8 +41,7 @@ const Menu: React.FC = () => {
     <IonMenu contentId="main" type="overlay">
       <IonContent>
         <IonList id="inbox-list">
-          <IonListHeader>Inbox</IonListHeader>
-          <IonNote>hi@ionicframework.com</IonNote>
+          <IonListHeader>App 2</IonListHeader>
           {appPages.map((appPage, index) => {
             return (
               <IonMenuToggle key={index} autoHide={false}>
