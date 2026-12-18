@@ -11,3 +11,9 @@
   max-width: 420px;
   margin: 0;
 }
+
+.register-error {
+  margin: 8px 16px 12px;
+  color: var(--ion-color-danger);
+  font-size: 0.9rem;
+}

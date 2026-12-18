@@ -4,6 +4,7 @@ import { Navigate, Route } from 'react-router-dom';
 
 import Menu from './components/Menu';
 import Loader from './pages/Loader';
+import Cadastrados from './pages/Cadastrados';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Page from './pages/Page';
@@ -51,6 +52,7 @@ const App: React.FC = () => {
             <Route path="/loader" element={<Loader />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/cadastrados" element={<Cadastrados />} />
             <Route path="/folder/:name" element={<Page />} />
           </IonRouterOutlet>
         </IonSplitPane>

@@ -8,7 +8,16 @@ import {
   IonMenu,
   IonMenuToggle,
 } from '@ionic/react';
-import { hourglassOutline, hourglassSharp, logInOutline, logInSharp, personAddOutline, personAddSharp } from 'ionicons/icons';
+import {
+  hourglassOutline,
+  hourglassSharp,
+  logInOutline,
+  logInSharp,
+  peopleOutline,
+  peopleSharp,
+  personAddOutline,
+  personAddSharp,
+} from 'ionicons/icons';
 import { useLocation } from 'react-router-dom';
 import './Menu.css';
 
@@ -37,6 +46,12 @@ const appPages: AppPage[] = [
     url: '/register',
     iosIcon: personAddOutline,
     mdIcon: personAddSharp,
+  },
+  {
+    title: 'Cadastrados',
+    url: '/cadastrados',
+    iosIcon: peopleOutline,
+    mdIcon: peopleSharp,
   },
 ];
 
