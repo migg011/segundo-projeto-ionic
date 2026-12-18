@@ -5,6 +5,7 @@ import { Navigate, Route } from 'react-router-dom';
 import Menu from './components/Menu';
 import Loader from './pages/Loader';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import Page from './pages/Page';
 
 /* Core CSS required for Ionic components to work properly */
@@ -49,6 +50,7 @@ const App: React.FC = () => {
             <Route path="/" element={<Navigate to="/loader" replace />} />
             <Route path="/loader" element={<Loader />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
             <Route path="/folder/:name" element={<Page />} />
           </IonRouterOutlet>
         </IonSplitPane>
