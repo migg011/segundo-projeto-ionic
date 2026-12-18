@@ -3,6 +3,7 @@ import { IonReactRouter } from '@ionic/react-router';
 import { Navigate, Route } from 'react-router-dom';
 
 import Menu from './components/Menu';
+import Loader from './pages/Loader';
 import Page from './pages/Page';
 
 /* Core CSS required for Ionic components to work properly */
@@ -44,7 +45,8 @@ const App: React.FC = () => {
         <IonSplitPane contentId="main">
           <Menu />
           <IonRouterOutlet id="main">
-            <Route path="/" element={<Navigate to="/folder/Inbox" replace />} />
+            <Route path="/" element={<Navigate to="/loader" replace />} />
+            <Route path="/loader" element={<Loader />} />
             <Route path="/folder/:name" element={<Page />} />
           </IonRouterOutlet>
         </IonSplitPane>
